@@ -15,22 +15,25 @@ from src.config import (
 
 Vector2D = Tuple[float, float]
 
+
 def angle_to_vector(angle_deg: float) -> Vector2D:
     rad = math.radians(angle_deg)
     return math.cos(rad), -math.sin(rad)
 
+
 def distance(pos1: Vector2D, pos2: Vector2D) -> float:
     return math.hypot(pos1[0] - pos2[0], pos1[1] - pos2[1])
+
 
 class SpaceObject:
 
     def __init__(
-        self,
-        pos: Vector2D,
-        vel: Vector2D,
-        angle: float,
-        angle_vel: float,
-        radius: float,
+            self,
+            pos: Vector2D,
+            vel: Vector2D,
+            angle: float,
+            angle_vel: float,
+            radius: float,
     ) -> None:
         self.pos: Vector2D = pos
         self.vel: Vector2D = vel
@@ -47,6 +50,7 @@ class SpaceObject:
     def collides_with(self, other: "SpaceObject") -> bool:
         return distance(self.pos, other.pos) < (self.radius + other.radius)
 
+
 class Missile(SpaceObject):
 
     def __init__(self, pos: Vector2D, vel: Vector2D, angle: float) -> None:
@@ -61,10 +65,12 @@ class Missile(SpaceObject):
     def is_expired(self) -> bool:
         return self.age >= MISSILE_LIFESPAN
 
+
 class Asteroid(SpaceObject):
 
     def __init__(self, pos: Vector2D, vel: Vector2D, angle: float, angle_vel: float, radius: float) -> None:
         super().__init__(pos=pos, vel=vel, angle=angle, angle_vel=angle_vel, radius=radius)
+
 
 class Ship(SpaceObject):
 
@@ -115,6 +121,7 @@ class Ship(SpaceObject):
         )
         missile_vel = (fx * MISSILE_SPEED, fy * MISSILE_SPEED)
         return Missile(pos=nose_pos, vel=missile_vel, angle=self.angle)
+
 
 class Explosion:
 
