@@ -22,10 +22,10 @@
 
 Демонстрация работы программы
 Начальный экран с заставкой
-![Начальный экран](screenshots/start.png)
+![Начальный экран](screenshots/photo1.png)
 
 Игровой процесс
-![Игровой процесс](screenshots/gameplay.png)
+![Игровой процесс](screenshots/photo2.png)
 
 Требования к системе
 - Python: 3.13
